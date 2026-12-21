@@ -209,7 +209,7 @@ npm run build    # genera dist/
 npm run preview  # preview local del build
 ```
 
-Deploy automatico en Coolify usando el `Dockerfile`. Cada push a `main` redespliega el servicio conectado al repo. El `render.yaml` se mantiene como configuracion estatica alternativa para Render.
+Deploy automatico en Coolify usando el `Dockerfile`. El contenedor corre como usuario no root (`uid=101`) y escucha en el puerto `8080`. En Coolify, `ports_exposes` (y `custom_labels` si estan definidos) debe ser `8080`. Cada push a `main` redespliega el servicio conectado al repo. El `render.yaml` se mantiene como configuracion estatica alternativa para Render.
 
 ## Stack
 
