@@ -15,7 +15,7 @@ COPY . .
 RUN npm run build
 RUN if [ "$PUBLIC_BOOK_ONLY" = "true" ]; then cp /app/dist/libro/index.html /app/dist/index.html; fi
 
-FROM nginxinc/nginx-unprivileged:alpine
+FROM nginx/nginx-unprivileged:alpine
 USER root
 COPY --from=build --chown=nginx:nginx /app/dist /usr/share/nginx/html
 COPY --chown=nginx:nginx nginx.conf /etc/nginx/conf.d/default.conf
